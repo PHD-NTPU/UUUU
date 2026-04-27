@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郭峻宇 | 個人研究空間 Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Apple 風格變數設定 --- */
+        :root {
+            --apple-bg: #ffffff;
+            --apple-section-bg: #f5f5f7;
+            --apple-text: #1d1d1f;
+            --apple-text-dim: #86868b;
+            --apple-blue: #0066cc;
+            /* 恢復為簡約淺色導覽列 */
+            --apple-nav-bg: rgba(255, 255, 255, 0.8); 
+            --font-main: "SF Pro Display", "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+            --transition-smooth: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--apple-bg);
+            color: var(--apple-text);
+            font-family: var(--font-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+
+        /* --- 導覽列 (恢復簡約淺色) --- */
+        .navbar {
+            height: 52px;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--apple-nav-bg);
+            backdrop-filter: saturate(180%) blur(20px);
+            z-index: 9999;
+            border-bottom: 0px solid rgba(0,0,0,0);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 19px;
+            letter-spacing: -0.02em;
+            color: var(--apple-text);
+        }
+
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--apple-text-dim);
+            font-size: 12px;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--apple-text); }
+
+        /* --- Sections --- */
+        .hero { padding: 150px 0 100px; text-align: center; }
+        .hero-eyebrow { font-size: 21px; font-weight: 600; margin-bottom: 8px; }
+        .hero-name { font-size: clamp(48px, 8vw, 72px); font-weight: 700; margin-bottom: 16px; }
+        .hero-tagline { font-size: 24px; color: var(--apple-text-dim); margin-bottom: 35px; }
+        .btn-apple-link { color: var(--apple-blue); text-decoration: none; font-size: 21px; margin: 0 15px; }
+
+        .section { padding: 100px 0; }
+        .bg-alt { background-color: var(--apple-section-bg); }
+        .section-title { font-size: 40px; font-weight: 700; margin-bottom: 50px; text-align: center; }
+
+        .projects-list { display: flex; flex-direction: column; gap: 40px; }
+
+        .project-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            text-align: left;
+            max-width: 850px;
+            margin: 0 auto;
+            transition: transform 0.3s ease;
+        }
+        .project-card:hover { transform: scale(1.01); }
+        .project-card h3 { font-size: 28px; margin-bottom: 20px; color: var(--apple-text); }
+        .project-tags { color: var(--apple-blue); font-size: 14px; margin-bottom: 15px; font-weight: 500; }
+        .project-detail { margin-bottom: 20px; }
+        .project-detail strong { display: block; color: var(--apple-text); margin-bottom: 5px; font-size: 18px; }
+        .project-detail p { color: var(--apple-text-dim); font-size: 16px; }
+
+        .footer { padding: 50px 0; border-top: 1px solid #d2d2d7; text-align: center; font-size: 12px; color: var(--apple-text-dim); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: var(--transition-smooth); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Researcher Portfolio</div>
+            <ul class="nav-links">
+                <li><a href="#about">關於我</a></li>
+                <li><a href="#skills">專業技能</a></li>
+                <li><a href="#projects">研究作品</a></li>
+                <li><a href="#contact">聯絡我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="container">
+            <p class="hero-eyebrow">國立臺北大學犯罪學研究所</p>
+            <h1 class="hero-name">你好，我是 <span class="highlight">郭峻宇</span></h1>
+            <p class="hero-tagline">致力於犯罪學研究與矯正實務的觀察者。<br>以數據分析探討生命歷程與社會控制理論。</p>
+            <div class="hero-btns">
+                <a href="#projects" class="btn-apple-link">探索研究作品 ›</a>
+                <a href="#contact" class="btn-apple-link">聯絡資訊 ›</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">關於我 / About Me</h2>
+            <div style="max-width: 700px; margin: 0 auto; font-size: 21px; color: var(--apple-text-dim);">
+                <p style="margin-bottom: 20px;">我目前就讀於<strong>國立臺北大學犯罪學研究所</strong>，擁有國立臺灣師範大學教育學系的跨領域背景。研究核心聚焦於生命歷程理論與社會控制機制。</p>
+                <p>我熱衷於將學術理論應用於矯正實務，並透過數據洞察社會問題的深層結構，目標是為當代的觀護與矯正制度貢獻具備證據支持的見解。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section bg-alt">
+        <div class="container text-center">
+            <h2 class="section-title">專業技能 / Skills</h2>
+            <p class="hero-tagline">數據分析、量化研究、SPSS、矯正政策評估</p>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">研究作品 / Projects</h2>
+            
+            <div class="projects-list">
+                <div class="project-card">
+                    <div class="project-tags">#大學生 #程式設計 #學習動機 #台師大教育系 #Processing</div>
+                    <h3>大學生程式設計學習動機現況與提升方案 [cite: 11]</h3>
+                    <div class="project-detail">
+                        <strong>研究問題與重要性</strong>
+                        <p>探討非理工背景學生對於學習程式設計的恐懼與排斥現象 [cite: 25]。研究強調運算邏輯思維已是未來不可或缺的能力，但現行課程在提升學生主動意願上仍面臨挑戰 [cite: 23, 25]。</p>
+                    </div>
+                    <div class="project-detail">
+                        <strong>核心發現</strong>
+                        <p>問卷分析顯示教育系學生普遍因感到壓力或害怕而導致主動學習意願偏低 [cite: 43, 44]。專家訪談建議應透過引導學生「解決問題」來建立成就感，而非僅侷限於技術教學 [cite: 47]。</p>
+                    </div>
+                    <div class="project-detail">
+                        <strong>提出方案</strong>
+                        <p>建議採用 <strong>Processing</strong> 作為教材核心，因其兼具視覺化互動與圖像性，能讓學生在短時間內產出實際作品，降低挫折感並銜接進階語言學習 [cite: 32, 49, 52]。</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-tags">#學生的大學選擇 #大學招生 #SDGs #評鑑 #原住民</div>
+                    <h3>高等教育期中研究報告</h3>
+                    <div class="project-detail">
+                        <strong>研究背景</strong>
+                        <p>聚焦於高等教育中大學招生、原住民學生的大學選擇以及 SDGs 評鑑等相關議題之重要性 [cite: 9]。</p>
+                    </div>
+                    <div class="project-detail">
+                        <strong>理論架構</strong>
+                        <p>透過整理重點文獻建立概念模型，旨在分析高等教育現況下的具體問題與挑戰 [cite: 2, 4]。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section bg-alt">
+        <div class="container text-center">
+            <h2 class="section-title">聯絡資訊 / Contact</h2>
+            <div class="hero-btns">
+                <a href="mailto:your-email@example.com" class="btn-apple-link">Email</a>
+                <a href="https://linkedin.com/" target="_blank" class="btn-apple-link">LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 郭峻宇. Designed with Elegance.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.querySelector('.navbar');
+            
+            // 導覽列捲動細節處理
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 30) {
+                    navbar.style.borderBottom = '1px solid rgba(0,0,0,0.1)';
+                    navbar.style.background = 'rgba(255, 255, 255, 0.9)';
+                } else {
+                    navbar.style.borderBottom = 'none';
+                    navbar.style.background = 'rgba(255, 255, 255, 0.8)';
+                }
+            });
+
+            const observerOptions = { threshold: 0.1 };
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.section, .hero, .project-card').forEach(item => {
+                item.classList.add('reveal');
+                revealObserver.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>
